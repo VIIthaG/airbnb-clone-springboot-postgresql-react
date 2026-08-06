@@ -2,8 +2,7 @@ package com.V2thaG.projects.airBnbApp.entity;
 
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -14,6 +13,9 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 @Table(uniqueConstraints = @UniqueConstraint(
         // Creates a composite unique constraint so the same room in the same hotel cannot be booked more than once on the same date.
         name = "unique_hotel_room_date",
@@ -35,7 +37,7 @@ public class Inventory {  //this entity basically stores information on a room b
     private Room room;
 
     @Column( nullable = false)
-    private LocalDate Date;
+    private LocalDate date;
 
     @Column(nullable = false, columnDefinition = "INTEGER DEFAULT 0") // Makes this field required and defaults it to 0 if no value is provided when the row is created.
     private Integer bookedCount;
